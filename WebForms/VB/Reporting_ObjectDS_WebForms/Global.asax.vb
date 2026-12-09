@@ -3,6 +3,7 @@ Imports System.IO
 Imports System.Web
 Imports DevExpress.XtraReports.Web
 Imports Reporting_ObjectDS_WebForms.Services
+Imports Microsoft.Extensions.Logging
 
 Namespace Reporting_ObjectDS_WebForms
 	Public Class Global_asax
@@ -10,6 +11,7 @@ Namespace Reporting_ObjectDS_WebForms
 
 		Private Sub Application_Start(ByVal sender As Object, ByVal e As EventArgs)
 			System.Web.Routing.RouteTable.Routes.MapPageRoute("defaultRoute", "", "~/Default.aspx")
+			DevExpress.Utils.DeserializationSettings.RegisterTrustedClass(GetType(Reporting_ObjectDS_WebForms.Employees.EmployeeList))
 			DevExpress.XtraReports.Configuration.Settings.Default.UserDesignerOptions.DataBindingMode = DevExpress.XtraReports.UI.DataBindingMode.Expressions
 			DevExpress.XtraReports.Web.WebDocumentViewer.Native.WebDocumentViewerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default
 			DevExpress.XtraReports.Web.QueryBuilder.Native.QueryBuilderBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default
@@ -23,13 +25,9 @@ Namespace Reporting_ObjectDS_WebForms
 			System.Net.ServicePointManager.SecurityProtocol = System.Net.ServicePointManager.SecurityProtocol Or System.Net.SecurityProtocolType.Tls12
 			ASPxReportDesigner.StaticInitialize()
 
-			DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize(AddressOf ProcessException)
+			DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(Sub(builder) builder.AddDebug()))
 
 			AddHandler DevExpress.Web.ASPxWebControl.CallbackError, AddressOf Application_Error
-		End Sub
-
-		Private Sub ProcessException(ex As Exception, message As String)
-			Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:" & ControlChars.CrLf & "{2}", Date.Now, message, ex)
 		End Sub
 
 		Private Sub Application_End(ByVal sender As Object, ByVal e As EventArgs)

@@ -4,6 +4,7 @@ using System.Web;
 using DevExpress.XtraReports.Web;
 using Reporting_ObjectDS_WebForms.Employees;
 using Reporting_ObjectDS_WebForms.Services;
+using Microsoft.Extensions.Logging;
 
 namespace Reporting_ObjectDS_WebForms {
     public class Global_asax : System.Web.HttpApplication {
@@ -23,7 +24,7 @@ namespace Reporting_ObjectDS_WebForms {
             System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
             ASPxReportDesigner.StaticInitialize();
 
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize((ex, message) => System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:\r\n{2}", DateTime.Now, message, ex));
+            DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(builder => builder.AddDebug()));
 
             DevExpress.Web.ASPxWebControl.CallbackError += new EventHandler(Application_Error);
         }

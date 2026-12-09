@@ -10,8 +10,8 @@
     <EmbeddedResource Include="Reports\EmployeeReport.repx" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls" Version="26.1.*-*" />
-    <PackageReference Include="DevExpress.AspNetCore.Reporting" Version="26.1.*-*" />
+    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls" Version="26.2.3" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" Version="26.2.3" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Reports\EmployeeReport.cs">
